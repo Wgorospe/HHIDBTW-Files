@@ -1,2 +1,16 @@
+ref	TAU_UID	TAU_CREATE_DATE	admit	discharge	bene_risk_category	coalesce(bh_inhome_priority_tier)	tier_reasons
+0013289159	12035318	2026-11-05T14:09:25.000+00:00	2026-11-04T07:00:00.000+00:00	2026-11-11T07:00:00.000+00:00	Highly complex	Tier 3	Did not meet Tier 1 or Tier 2 criteria
+0013521160	12233329	2026-11-23T16:14:47.000+00:00	2026-11-22T07:00:00.000+00:00	2026-11-26T07:00:00.000+00:00	Highly complex	Tier 3	Did not meet Tier 1 or Tier 2 criteria
+0013577308	12281738	2026-11-27T19:00:19.000+00:00	2026-11-26T07:00:00.000+00:00	2026-11-30T07:00:00.000+00:00	Highly complex	Tier 3	Did not meet Tier 1 or Tier 2 criteria
+0013716228	12401752	2026-12-09T15:06:00.000+00:00	2026-12-08T07:00:00.000+00:00	-	Highly complex	Tier 3	Did not meet Tier 1 or Tier 2 criteria
+
+ref	TAU_UID	TAU_CREATE_DATE	landed_in_edp	TAU_STATUS_SUMMARY	TAU_POS_SUMMARY	admit	discharge	in_bh_scope	in_bh_ip	in_flagged	in_ledger	in_output
+0013289159	12035318	2026-11-05T14:09:25.000+00:00	2026-11-28T07:30:31.175329+00:00	A6	Inpatient Psychiatric Facility	2026-11-04T07:00:00.000+00:00	2026-11-11T07:00:00.000+00:00	true	false	false	true	false
+0013521160	12233329	2026-11-23T16:14:47.000+00:00	2026-12-01T07:31:08.843204+00:00	A6	Inpatient Psychiatric Facility	2026-11-22T07:00:00.000+00:00	2026-11-26T07:00:00.000+00:00	true	true	true	true	false
+0013577308	12281738	2026-11-27T19:00:19.000+00:00	2026-12-04T07:27:33.996442+00:00	A6	Inpatient Hospital	2026-11-26T07:00:00.000+00:00	2026-11-30T07:00:00.000+00:00	false	false	false	false	false
+0013716228	12401752	2026-12-09T15:06:00.000+00:00	2026-12-10T07:32:05.181008+00:00	A6	Inpatient Psychiatric Facility	2026-12-08T07:00:00.000+00:00	-	true	true	true	true	true
+
+
+
 DEERS	risk_category	risk_score	mh_tier	mh_tier1_conditions_met	mh_hospitalizations	mh_hospitalizations_as_counted	mh_ed_visits	mh_why	medical_tier	med_tier1_conditions_met	chronic_dx_non_mh	med_ip_ed_events	hospitalizations	readmissions	medical_why	mh_stored_reasons	medical_stored_reasons
 1161189576	Highly complex	36	Tier 3	suicide risk, PTSD, depression, anxiety, substance use (2+), extended LOS	2	2	4	only 2 MH hospitalizations counted (needs 3); Tier 2 is Moderate risk only, so High/Highly complex drops to Tier 3	Tier 1	3+ chronic dx, extended LOS	4	0	3	2	Met both Tier 1 checks	Did not meet Tier 1 or Tier 2 criteria	High risk or Highly complex^3+ chronic diagnoses^Extended prior length of stay^2+ prior readmissions
