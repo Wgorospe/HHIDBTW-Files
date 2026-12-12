@@ -1,16 +1,900 @@
-ref	TAU_UID	TAU_CREATE_DATE	admit	discharge	bene_risk_category	coalesce(bh_inhome_priority_tier)	tier_reasons
-0013289159	12035318	2026-11-05T14:09:25.000+00:00	2026-11-04T07:00:00.000+00:00	2026-11-11T07:00:00.000+00:00	Highly complex	Tier 3	Did not meet Tier 1 or Tier 2 criteria
-0013521160	12233329	2026-11-23T16:14:47.000+00:00	2026-11-22T07:00:00.000+00:00	2026-11-26T07:00:00.000+00:00	Highly complex	Tier 3	Did not meet Tier 1 or Tier 2 criteria
-0013577308	12281738	2026-11-27T19:00:19.000+00:00	2026-11-26T07:00:00.000+00:00	2026-11-30T07:00:00.000+00:00	Highly complex	Tier 3	Did not meet Tier 1 or Tier 2 criteria
-0013716228	12401752	2026-12-09T15:06:00.000+00:00	2026-12-08T07:00:00.000+00:00	-	Highly complex	Tier 3	Did not meet Tier 1 or Tier 2 criteria
+Ridgeway, Terri  0:04
+Hey.
 
-ref	TAU_UID	TAU_CREATE_DATE	landed_in_edp	TAU_STATUS_SUMMARY	TAU_POS_SUMMARY	admit	discharge	in_bh_scope	in_bh_ip	in_flagged	in_ledger	in_output
-0013289159	12035318	2026-11-05T14:09:25.000+00:00	2026-11-28T07:30:31.175329+00:00	A6	Inpatient Psychiatric Facility	2026-11-04T07:00:00.000+00:00	2026-11-11T07:00:00.000+00:00	true	false	false	true	false
-0013521160	12233329	2026-11-23T16:14:47.000+00:00	2026-12-01T07:31:08.843204+00:00	A6	Inpatient Psychiatric Facility	2026-11-22T07:00:00.000+00:00	2026-11-26T07:00:00.000+00:00	true	true	true	true	false
-0013577308	12281738	2026-11-27T19:00:19.000+00:00	2026-12-04T07:27:33.996442+00:00	A6	Inpatient Hospital	2026-11-26T07:00:00.000+00:00	2026-11-30T07:00:00.000+00:00	false	false	false	false	false
-0013716228	12401752	2026-12-09T15:06:00.000+00:00	2026-12-10T07:32:05.181008+00:00	A6	Inpatient Psychiatric Facility	2026-12-08T07:00:00.000+00:00	-	true	true	true	true	true
+Venable, Karla  0:10
+Going to record the meeting.
 
+Ridgeway, Terri  0:12
+OK.
 
+Venable, Karla  0:14
+We can track where we are.
+And.
+I heard you guys talking about Cathedral.
 
-DEERS	risk_category	risk_score	mh_tier	mh_tier1_conditions_met	mh_hospitalizations	mh_hospitalizations_as_counted	mh_ed_visits	mh_why	medical_tier	med_tier1_conditions_met	chronic_dx_non_mh	med_ip_ed_events	hospitalizations	readmissions	medical_why	mh_stored_reasons	medical_stored_reasons
-1161189576	Highly complex	36	Tier 3	suicide risk, PTSD, depression, anxiety, substance use (2+), extended LOS	2	2	4	only 2 MH hospitalizations counted (needs 3); Tier 2 is Moderate risk only, so High/Highly complex drops to Tier 3	Tier 1	3+ chronic dx, extended LOS	4	0	3	2	Met both Tier 1 checks	Did not meet Tier 1 or Tier 2 criteria	High risk or Highly complex^3+ chronic diagnoses^Extended prior length of stay^2+ prior readmissions
+Ridgeway, Terri  0:23
+Yeah.
+
+Venable, Karla  0:25
+I'm trying to remember if I did give one second.
+I've been to many meetings the last couple of days.
+I can't remember if I did.
+Umm.
+A.
+Any minutes or not from our meeting. When we chatted the other day so.
+Oh gosh.
+All right, I know we've got a couple people that are going to have to join us later.
+So let me jump in.
+I'm going to go ahead and open up the current PowerPoint.
+And see where we are.
+And I did send out an invite. I did invite.
+Joel Dixon to this to talk about.
+What we talked about with MTS and coordinating information and we also in our last meeting we had.
+Doctor Warner dropped the verbiage from Chapter 7.
+Tom, let me find that because I think we decide that address.
+
+Ridgeway, Terri  1:35
+Mm-hmm.
+
+Venable, Karla  1:42
+Again, too many chats open.
+Let me find it.
+I think we decided that that our approach addressing you know the the way it's written in the Tom was probably.
+One of our better.
+Ideas to follow so.
+You guys should see this in the Tom so.
+I think.
+So we checked on the Q130 and that is not related to our predictive index.
+It's somebody else's predictive index.
+Go figure.
+There's more than one predictive index.
+
+Ridgeway, Terri  2:28
+Yeah, I know. Shocking.
+
+Venable, Karla  2:31
+Right.
+That's not going to be real helpful for us.
+So let's let's break this down.
+Let's look and see here.
+Let's with the 5.1 maybe what we can do is take each of the components from Chapter 7 Section 5 and see where. Because it's pretty much laid out the same way.
+So.
+Let's look at 5.1.
+I am going to.
+I'm trying to think of the best way to do this.
+
+Ridgeway, Terri  3:05
+So I will tell you just from looking at the seed rules that I'm familiar with, I do know that that section Ji believe.
+
+Venable, Karla  3:08
+Let me.
+Uh-huh.
+
+Ridgeway, Terri  3:17
+Of the seed roll that Doctor Warner pulled up.
+I think it would potentially align with the PO2O and then also the SO5O.
+Potentially I might be wrong, but PO2O I think for sure.
+
+Venable, Karla  3:29
+OK, OK.
+
+Ridgeway, Terri  3:35
+Because that's the medical management program plan, so.
+
+Venable, Karla  3:44
+Yeah, that makes sense.
+I'm familiar with that one a little bit.
+I'm not as familiar with the other one.
+You just mentioned what was the number.
+
+Ridgeway, Terri  3:52
+That it's the SO5O and I'm trying to pull it up.
+
+Venable, Karla  3:56
+Oh.
+
+Ridgeway, Terri  4:00
+It is.
+It's a population health outreach and interactive capability report.
+
+Venable, Karla  4:07
+OK, OK.
+
+Ridgeway, Terri  4:07
+And so so those are the two that I'm familiar with just because I helped work on those.
+Since I've been here.
+
+Venable, Karla  4:15
+Hmm.
+
+Ridgeway, Terri  4:17
+I'm sure there's more out there.
+But those are the two that I'm familiar with from a disease management pop health standpoint.
+
+Venable, Karla  4:28
+OK.
+So 5.1 and that's that's your for for getting that information the 5.1 the contractor show you predictive analytics in the operation of their medical management program to include but not limited to medical telehealth.
+
+Ridgeway, Terri  4:36
+No.
+
+Venable, Karla  4:48
+But not limited to medical health added in revision, 57MH UMCM and pH to include chronic care case management.
+Care coordination and disease management. So I believe that kind of touches.
+I I know it's gonna touch this one.
+And probably well, actually I would probably say all three.
+
+Thornton, Lisa  5:18
+Are are you sharing something, Carla?
+
+Venable, Karla  5:20
+You know what? I am not sorry.
+
+Thornton, Lisa  5:22
+Are you sharing something?
+
+Venable, Karla  5:24
+No, no, sorry.
+Give me a second for my team to decide it wants to.
+Let me share one second.
+Oh my gosh well.
+I will share as soon as my team decides that wants to let me.
+So.
+So I will pull the P020 and find the section on.
+Predictive analytics.
+I will find that and drop it into our folder for reference and.
+Sorry.
+So I will find that.
+The other one, do you know when was the last time we submitted the the other one that you mentioned, Terry, do you know?
+
+Ridgeway, Terri  6:17
+It was in November of 2026, so it's just been not long ago and it doesn't really say predictive analytics, but it does.
+
+Venable, Karla  6:21
+OK.
+
+Ridgeway, Terri  6:30
+Talk about.
+Specific measurable goals for the MMM program and it goes into all the departments.
+And.
+Then interface interact integration and interface with other components that impact the MMM program and it says clinical quality management which is 7.3.
+
+Venable, Karla  6:59
+OK.
+Do we need to?
+
+Ridgeway, Terri  7:05
+So it's kind of blended.
+
+Venable, Karla  7:06
+Do we need to? OK.
+Do we need to include Margaret in this with clinical quality management?
+I.
+I guess I wanna make sure that we've got all the right people. Who are we?
+Are we missing people that we need to have included?
+Any thoughts?
+OK.
+So let's go through what we've got so far.
+So the overview and and Weston is our guru on the actual.
+Report itself, right?
+You can. OK and Westin are you?
+
+Ridgeway, Terri  7:45
+Mm-hmm.
+
+Venable, Karla  7:49
+Are you comfortable and will you be able to present the section explaining?
+Explaining the.
+Our approach.
+The the dashboard OK.
+
+Gorospe, Weston  8:01
+Yeah. Yeah. The. Yeah, that that that's not a problem. Yes.
+
+Venable, Karla  8:04
+OK, OK.
+So let me do this.
+Let's go up here. We're gonna add.
+So you're going to do the.
+If Carla can spell.
+Dashboard.
+And.
+What did we call it?
+Mop the the model.
+OK.
+So that's good there.
+And I think that's what we've already got in here. I think that's what we've got started right here, right.
+Overview of the predictive model.
+So we've got to that slide.
+Risk categories.
+Stratification metrics, OK.
+And that all right, the next one is going to go into mental health.
+Doctor Warner, do you have any thoughts yet on on mental health?
+I know I saw some.
+Mentioned to was it opioid?
+
+Warner, Christopher  9:30
+So I mean, Carla, at this point in time, we're going to have to do some research because there is nothing that I'm aware of in terms of predictive analytics that are pushing in towards.
+
+Venable, Karla  9:35
+OK.
+
+Warner, Christopher  9:42
+Umm. Or those type of functions? We do have the the PMP process.
+Which is pushing mental health and I'll need to talk to Wanda and Terry as to what's going on in terms of how we're using predictive analytics.
+
+Venable, Karla  10:08
+OK.
+
+Warner, Christopher  10:09
+We're gonna.
+It's clear to me that this has not been.
+There's not been a coordinated effort about this.
+That somebody has, you know, taken the lead on.
+From the mental health standpoint.
+And so we'll have to figure out how we want to address this.
+
+Venable, Karla  10:29
+OK, OK.
+Umm.
+How can I help you with that?
+Is there anything I can do or is it just something you need to kind of tease out yourself to see what might fit?
+
+Warner, Christopher  10:44
+No, I I think we're, I I think I'm gonna have to get with Doctor Heiberger and do some digging.
+
+Venable, Karla  10:49
+OK. OK. OK.
+OK.
+All right.
+The next one is a breakout into the other areas and.
+Are we?
+Are we saying the same thing in these areas or are?
+There. So if we were to take case management first.
+Lisa, what is your thought as far as case management?
+
+Thornton, Lisa  11:31
+I'm I'm flying blind.
+I still I can't.
+Still can't see anything. It seems like your reference to symptoms it it's, but as far as case management goes, so there's two things for me, Carla, in in my mind and and Brandon and I touched on this and then then there's Weston's piece.
+So we have in complex case management.
+Wesson, Wesson and his team push out to us.
+The the 17th working day of the month every month.
+A what we call our analytics drop and its beneficiaries that have been.
+Identified through analytics as a pro as potentially appropriate for complex case management.
+And those those beneficiaries are outreach by our outreach specialists and offered services based on.
+
+Venable, Karla  12:23
+OK.
+
+Thornton, Lisa  12:31
+That.
+Based on those findings, OK, and I, I feel like from my standpoint.
+Point Wesson, this is.
+This the part of it that describes who those people are is the Western piece of this right to say this is how we this is, this is how the system figures out who these people are and and then we can talk about, you know, why they're appropriate for.
+Complex case management and why we we outreach to them.
+And then the the new, the new nuance here is the in home tearing analytics, which Brandon is is able to help speak to.
+But it's similar. Right now we have an approved inpatient authorization that.
+Then runs analytics. If that's what you call them to determine what tier a beneficiary is.
+For the purposes of follow up for the in home process or for for a safety assessment.
+
+Venable, Karla  13:42
+OK.
+
+Thornton, Lisa  13:44
+Does that make sense?
+
+Venable, Karla  13:47
+Yeah. So I I'm wondering and we we'll we'll kind of work through each of these and see if perhaps what we do is you know Weston's.
+Introduction about this is how we do.
+You know, this is Tri West.
+Here's what we do.
+And like the way you just explained it, Lisa makes perfect sense to me.
+That data that that Weston is getting and, you know, working his magic with there is a there is a chunk of that data then that is sent to to you.
+That's your analytics drop and that would be data that identifies potential beneficiaries who need complex case management. And I think that's a good way is is by Weston.
+Here's what we have in here. Do and then you can pick it up and say in case management.
+What we do with that information? Does that sound like maybe a good approach to you?
+
+Thornton, Lisa  14:55
+Yeah, I mean I it's the path of the analytics, right?
+It seems like and and it's and and disease management. I mean, while they may have some other pieces of the suite, they they have a very similar.
+You know profile.
+So so I just don't.
+I know that.
+Would that works for us? I'm not.
+
+Venable, Karla  15:17
+Correct.
+
+Thornton, Lisa  15:17
+I'm like Doctor Warner.
+I'm less sure about some of the other topics that have been thrown on here and and how.
+They you know how this meets the mark for for that because.
+There's I don't.
+
+Venable, Karla  15:31
+OK.
+
+Thornton, Lisa  15:31
+I don't make an immediate association either.
+
+Venable, Karla  15:35
+OK.
+Yeah. OK.
+If we can put you bullets, that explains, you know, pretty much what I put in here. But in a in a case management.
+Way to describe it a little bit better.
+A couple of bullets.
+You get the drop. You you got. You go in and you evaluate or you, you know, open a.
+A CME and assign it.
+And there's outreach. And then you take it from there, if you if you can kind of give a little bit of a layout of how you manage that, Lisa?
+And maybe Brandon can help.
+I think that would be really helpful.
+And then you can just speak to those bullets.
+I think it's a good start.
+I think it's.
+I think it's probably where we need to start and I I think sometimes getting started is half the battle.
+So would you guys be willing to work on that?
+
+Thornton, Lisa  16:38
+Sure.
+
+Lozano Garay, Brandon  16:38
+Yeah, that sounds good.
+
+Venable, Karla  16:40
+OK, OK. And let me know you think you know differently.
+I'm I'm I'm open to suggestions 'cause this one looks like a this one's gonna be a little bit.
+Convoluted, I think to pull together but.
+So let's go to DM and I'm gonna let you guys.
+I'm just gonna do a couple of notes in here on on kind of what we'll do and these will.
+I'm assuming that these will be probably groups of slides, so we won't list them all on one slide because I wanna give you guys enough room to, you know, to to explain your process.
+So we'll do one.
+You know, a couple of slides for case management.
+We'll do a couple for disease management, however, that you know for many of you guys need, but I'll just put notes in here for now for tracking.
+So all right, I will shut up. Terry and Wanda talk.
+
+Ridgeway, Terri  17:31
+No, I no, it's OK.
+No, I I mean we what we did is from a disease management standpoint we we pulled to the presentation from last January and I just kind of went through there and looked at it and just kind of said OK, staying in the same vein of this using the.
+The dashboard just created a few slides where we could go through.
+The divisions of disease management.
+So which would be the physical health piece?
+The mental health piece and the tobacco invading cessation.
+I haven't finished these slides.
+They're very rough, but.
+
+Venable, Karla  18:13
+No, that's it.
+
+Ridgeway, Terri  18:15
+But just trying to show the the image of what it would look like when we use it to pull from the dashboard and.
+
+Venable, Karla  18:23
+Mm-hmm.
+
+Ridgeway, Terri  18:24
+And just kind of reflect some of that information.
+So we were just trying to keep it in the same vein of.
+Of what was done last January, but just building off of it.
+
+Venable, Karla  18:37
+I think.
+
+Ridgeway, Terri  18:37
+A little bit more.
+
+Venable, Karla  18:39
+OK.
+I think that's a great approach and I love the idea of not, you know, reinventing the wheel. If we don't have to.
+
+Ridgeway, Terri  18:45
+Right.
+
+Venable, Karla  18:47
+Let's you know, let's sand it down and clean it up.
+Put a new coat of paint on it and and.
+
+Ridgeway, Terri  18:52
+Yeah, absolutely.
+And there were a few slides that I feel like that we probably we just kind of updated them to where it's current.
+Images of the dashboard.
+That go into the risk stratification piece for the dashboard, those are kind of up at the beginning I think.
+
+Venable, Karla  19:16
+OK.
+
+Ridgeway, Terri  19:17
+And and those can be used and that kind of goes through that risk stratification.
+
+Venable, Karla  19:17
+OK.
+
+Cole, Wanda  19:20
+For Wes.
+
+Ridgeway, Terri  19:22
+Patient process.
+So how that's developed in that what that looks like and that's still current for what we use now?
+
+Venable, Karla  19:24
+OK.
+OK. OK. Perfect, perfect.
+All right.
+And maybe what you guys have down here for mental health might be something that would be help Doctor Warner.
+
+Ridgeway, Terri  19:42
+So I'm gonna ask a question.
+Just kind of as a a person who's almost been here for a year, but not quite.
+So in the case management Department and Lisa, you might be able to answer this and maybe Doctor Warner, but I know that you all have a mental health team.
+How do they get their cases?
+
+Thornton, Lisa  20:08
+So our our mental health.
+We we've got a blended program and what Doctor Warner does as far as mental health goes while we touch on each other as far as it relates to case management, that's just blended with complex case management. So so we get, we get people that are identified with primary.
+
+Ridgeway, Terri  20:24
+OK.
+
+Thornton, Lisa  20:29
+Mental health diagnosis that get mental health.
+Case management cases and and and you know the other complex.
+
+Ridgeway, Terri  20:37
+Uh-huh.
+
+Thornton, Lisa  20:41
+Case management cases. Some over.
+Some are staffed by LCSW's for the purpose of mental health follow up, but anybody can do either one of those case types within the case management department.
+
+Ridgeway, Terri  20:50
+OK.
+OK. And see, I I this is just me, but I have a feeling that would probably be something that we would wanna break out here and just say that's kind of the divisions that we have within that department and it's the mental health and that would probably help.
+
+Thornton, Lisa  20:55
+This is.
+
+Ridgeway, Terri  21:08
+With that mental health piece, I think because mental health is blended in case management as well as disease management.
+
+Venable, Karla  21:11
+Mm-hmm.
+
+Ridgeway, Terri  21:17
+And then any other departments where it might be blended, it's gonna.
+I don't think it's gonna be just a mental health.
+Presentation. I think it's going to be included in multiple aspects, but maybe I'm wrong on that.
+
+Venable, Karla  21:32
+Yeah, I see where you're going with that, Terry.
+More of a more of a this is what case management does, and here's here's how mental health works in with case management. This is what disease manage.
+
+Ridgeway, Terri  21:43
+Right.
+
+Venable, Karla  21:44
+Here's how mental health collaborates and coordinates there.
+
+Ridgeway, Terri  21:48
+Yes.
+
+Venable, Karla  21:49
+Yeah, I think that makes sense.
+I I will see what Doctor Warner thinks if that would be helpful, Warner.
+
+Ridgeway, Terri  21:53
+Yeah.
+
+Venable, Karla  22:02
+He must have been called away.
+
+Ridgeway, Terri  22:04
+He may have, yeah.
+
+Venable, Karla  22:05
+Yeah, we'll check back with him, but yeah, I like that approach because because it is an integrated, like Lisa said, it's an integrated, you know, it's integrated thing else that we do. So to call it out separately kind of you know defeats the purpose of having it as.
+
+Ridgeway, Terri  22:15
+Right.
+
+Venable, Karla  22:23
+An integrated type of you know service.
+So yeah, I think that I think that makes sense.
+Lisa, what do you think that makes sense to you too?
+
+Thornton, Lisa  22:36
+Sure, I'm. I'm willing to to approach it. However, team things is best.
+
+Venable, Karla  22:41
+OK.
+All right.
+So we've got disease manage, UM.
+And I do need to add a slide because I didn't add a slide for UM.
+I I told.
+Who are we talking to?
+I told Doctor Tuck that I would do that.
+But I do need to add 1 for him and I think it'll probably be very similar.
+To what Harry was just saying is, you know, but. But then again, I don't know particularly how you and would utilize predictive analytics per southeast.
+
+Ridgeway, Terri  23:17
+MMM.
+
+Venable, Karla  23:18
+They really box and they process them, you know? So I don't know that predictive analytics would.
+Inform them any differently.
+You know, do they get a list of somebody that says, hey, these people need off?
+I mean, we still have to have it still have to go through the off process.
+So I don't know what the expectation is on how you know how predict predictive analytics would inform how they process them all.
+Maybe I'm off base, I don't know.
+But I don't know. We'll see.
+We'll see how that turns out.
+So.
+So we've got CMDM.
+M.
+Nope, I went too far and we've got to figure out.
+We've got to figure out the UN peace care transition and I believe that we, when we talked last time we we said that case management and care transitions.
+Those kind of go hand in hand.
+I don't know, Lisa, if there's anything.
+Maybe maybe I need to understand better what the definition of care transition is.
+Before I make a recommendation.
+
+Thornton, Lisa  24:45
+Can you read the the whole reference so I can understand because often I'm left transp what they're talking about too.
+
+Venable, Karla  24:55
+Yeah, it's just saying if you use a predictive analytics to support case management, disease management, umm, and care transition and we've we have done.
+
+Thornton, Lisa  25:05
+Well, so, so I think I think in this instance, Carla are are easy button is to is to use and Brandon do you tell me what you think too is to use the care transition activity as as the reference for the the tearing that we're talking about the.
+New thing because it is during the transition of care process.
+That we do this, this tearing that, you know, allows us to.
+To know who we need to do safety assessments on. Brendan, do you think I'm tracking?
+
+Lozano Garay, Brandon  25:41
+No, I completely agree.
+I think, I mean, they really do go hand in hand in the context of that so.
+
+Thornton, Lisa  25:43
+Yeah.
+Yeah, yeah.
+
+Venable, Karla  25:48
+OK.
+That's that's perfect.
+Then if we can in the slides that you guys are going to work on, if you can kind of weave that in and explain how that works, I think that would be helpful and I apologize.
+I've got someone coming up to my door here, so I'm going to step away in just a minute, but.
+
+Thornton, Lisa  26:05
+Umm.
+
+Venable, Karla  26:07
+I think that's a great approach.
+Let me go back.
+I wanted to go back and I'm sorry my dog is barking her head off.
+And wanted to go back to this.
+And see so we're not predictive analytics.
+Well, this says population health.
+But I believe that I I think of them as one in the same.
+I'm gonna leave this option for just a second while I step away.
+So if you guys need to discuss any of this, let me know and I will be back in just a couple minutes, OK?
+
+Ridgeway, Terri  26:44
+OK.
+Yeah, I noticed from the presentation back in January.
+Naseem and Lou?
+Worked a lot on 5.4 and 5.5.
+Which was the leading health indicators?
+And.
+Prevention. They looked at the high risk.
+Behaviors. Gaps in care.
+Some of those things so.
+I think the the question that I have is I was trying to to look and think about those things as what would be new or different or how would we build off of it.
+But.
+I'm not really sure, to be honest with you because.
+The way we pull that information has stayed the same.
+It's not changed and I'm not really sure.
+What we're doing with all of it to be, quite frankly, honest with you.
+
+Gorospe, Weston  28:11
+And is that for the LHS?
+That's 5.5 correct.
+
+Ridgeway, Terri  28:15
+Yeah. I mean it's I think we've got 5.1.
+We've we've, you know, really focused on 5.1 and I think we have a plan for 5.1.
+The problem is, you know 5.3 four and five.
+Because those there's not really.
+A.
+Department for those, so to speak.
+Umm.
+
+Thornton, Lisa  28:50
+But but what?
+I mean 5.5.
+I don't know who's doing annual type reports for those kind of very specific things and and.
+John has lost as you are, but really isn't 5.35 point 4.
+Isn't that?
+Some of what we're doing and at 5.3, I mean reads to me like basically the the backbone of our analytics program, right.
+So how our system goes in and looks at all that data and and basically you know, is the model right?
+
+Ridgeway, Terri  29:27
+Right.
+Right.
+
+Thornton, Lisa  29:37
+And then the the 5.4, I think some of that, I mean we've got.
+CHP report.
+Doctor Warner can speak to that.
+I can't really speak to that, but that that there may be opioid specific data in there for that purpose, but some of that.
+I don't know, not medical errors.
+That's that's pretty specific to opioids, I guess. I was gonna say M100.
+You know when we're looking at when we're talking about industry standards and and those kinds of things, you know, we're looking at at cost savings and and outcome improvements and some of those kinds of things.
+Umm.
+However, I do think that those last two may be really specific to the to PNP program prescription management program that that Doctor Warner probably could speak best too because they don't fall under our umbrella in case management.
+Doctor Warner, I think inherited those folks.
+
+Warner, Christopher  30:46
+Yes, I I have that program and of course in that respect we receive.
+A.
+It's not really predictive analytics.
+Because what we're doing is we're tracking, we're tracking.
+Use both in prescribing practices and in using that to identify potential problematic patients and problematic providers.
+So we can definitely speak to that and put something together and we'll roll that in with our mental health piece in terms of how we're using that for opioid use or abuse, but.
+You know, it's definitely not.
+It is a dictated.
+Mandated program by the Tom already. So I mean we'll we'll see.
+If this is something more than they expecting.
+Something more than what we're already doing.
+
+Venable, Karla  31:45
+That makes sense. And thank you guys for allowing me to step away for a minute.
+I think I think we're on a good path.
+I think I think umm is the one left that we kind of need to sort out and figure out. But I think we're on a good path and.
+If we can just start to to gather the the bullet points that need to go into the slides and and get that kind of started in there, I think that will be a big.
+A big boost to what we need to do and I will again, like I said, follow up with Joel and and figure out how we what it is we need to do with this last piece that they brought up.
+
+Thornton, Lisa  32:29
+Yeah, I.
+
+Venable, Karla  32:30
+With yeah, go ahead.
+
+Thornton, Lisa  32:32
+Carla, I just want.
+I just wanna.
+I just want to.
+Remind the team of our audience here.
+
+Venable, Karla  32:40
+Mm-hmm.
+
+Thornton, Lisa  32:41
+I know that stuff came over from Kathy yet and and I appreciate that. And I know that, you know, we're trying to marry cathedrals, but the reality is that these are boots on the ground, people in the NTF. Right. And if we go really high level with this.
+
+Venable, Karla  32:42
+No.
+Hmm.
+All right.
+
+Thornton, Lisa  32:57
+It has.
+It doesn't have any relevance for them.
+It's a. It's what's in it for me.
+How's this gonna help me?
+You know, what does this do for the Bennies?
+That we coordinate across programs, right?
+And so I think I think we have to just remember that when we.
+Talk about it, I mean.
+
+Venable, Karla  33:20
+Right, right.
+That's that's a good point, Lisa. I, I, that's something that I try to remind people of too. You know, when I have these meetings, is what, what do we need the MTF to know and understand about whatever the given topic is?
+You know and and like DHA likes to push their weight around and and say we want this, we want that but but ultimately it's the MTF that we are delivering this, this.
+
+Thornton, Lisa  33:38
+OK.
+
+Venable, Karla  33:49
+Information too so.
+
+Thornton, Lisa  33:51
+And.
+
+Venable, Karla  33:52
+So thanks for that.
+Something that I can do?
+So I I know you guys have probably heard quite a bit about.
+The copilot licenses that are going out for everybody.
+I I was one of the.
+The trainings for I guess what what we're calling in our area, right Brandon is fancy and and basic.
+
+Lozano Garay, Brandon  34:23
+Yeah. Yeah. Fancy.
+
+Venable, Karla  34:25
+Yeah. So if if we can get the right information, if we can Get the facts and we can either if it's a document, if we can up it in the folder or if it's bullets that you can put into the slide, what I'm willing to do is use.
+Copilot to go in and say OK, this is this is what we've been told to do.
+This is the Tom reference.
+This is what we have.
+Help us organize this.
+Help us get the wording right.
+I'm willing to do that to work out, you know, a final. At least the the final draft of our slides to get over to DHA, for them to, you know, pick apart.
+Do what they're going to do.
+And then the sooner we can get that over to them, the sooner we'll get some feedback and we'll find out, you know, are we?
+Are we on the right track or are we, you know?
+In the wrong you know, book in the wrong library all together.
+I don't where I think we're in a good place to start with, but if you guys are willing to kind of help get that information in there, I will help work it through.
+To, you know, to finalize a decent presentation for us.
+Any thoughts on that?
+
+Ridgeway, Terri  35:53
+I think that sounds great.
+
+Warner, Christopher  35:54
+I appreciate you taking that on, Carlo.
+
+Ridgeway, Terri  35:56
+Yeah.
+
+Venable, Karla  35:57
+OK.
+
+Ridgeway, Terri  35:58
+When is this due?
+
+Venable, Karla  36:01
+We let me find it in the folder here one second.
+We want to get this.
+
+Cole, Wanda  36:07
+I think it has to be sent on the 21st right in 10 days.
+
+Venable, Karla  36:09
+We.
+Yeah.
+
+Ridgeway, Terri  36:11
+OK.
+
+Venable, Karla  36:11
+Yep, Yep. It's sent to them by the 21st.
+
+Ridgeway, Terri  36:12
+So.
+OK.
+So we need a draft ready to go to leadership for review on the 18th.
+
+Thornton, Lisa  36:19
+Thank you.
+
+Venable, Karla  36:23
+That would be my preference, Yep.
+
+Ridgeway, Terri  36:25
+OK, OK.
+
+Venable, Karla  36:27
+At the end of next week and like I said, if you guys you guys can gather the right information to go in here, I will be happy to try and work the copilot magic into turning it into, you know.
+
+Ridgeway, Terri  36:28
+OK.
+
+Venable, Karla  36:41
+A good presentation.
+Type of thing.
+And then we'll we'll get it back to you guys to kind of double check, make sure that that it's it's correct, because we always want to double and triple check, make sure AI doesn't make a make a mistake.
+But I am happy to.
+To to take that on and it'll be a good learning experience for me to figure out new and exciting ways to use copilot.
+So.
+Is that OK with everyone?
+
+Ridgeway, Terri  37:12
+That sounds awesome.
+
+Venable, Karla  37:13
+OK, OK.
+So I don't know if we're going to get any of our other participants to join.
+I don't want to keep you guys on here if we don't have to unnecessarily let me.
+I know that, Joel said.
+He had another meeting that was likely going to run long.
+I think doctor Toes is in that same meeting.
+So if it's OK with you guys, I will let I will give you this time back. Maybe a good time for you to go in and and work on a few things and just kind of keep me updated where you are. So I know when it's when time.
+Would be to kind of go in and and, you know, play around with the copilot thing and see what it can do for you.
+US and and then we'll plan on if we need to push it a day or two.
+I'm OK with that, but I don't want to push it too much further than that because I want to make sure that DHA has enough time review what we've provided so that if we have to make any, you know, last minute changes, we're we're prepared and have time.
+To do that.
+So.
+
+Ridgeway, Terri  38:27
+Yeah, that sounds good.
+
+Venable, Karla  38:28
+OK, Lisa, you came off mute, did you?
+Did you have anything else?
+Are you good with that plan?
+
+Thornton, Lisa  38:35
+No, I'm fine with that.
+
+Venable, Karla  38:36
+OK.
+Brandon, you're you're good with that. You and I can tag team on it as well.
+I know.
+I know where you live so.
+
+Lozano Garay, Brandon  38:45
+You do just just an hour away. Carla, it's dangerous.
+
+Venable, Karla  38:48
+Yeah, I know.
+
+Ridgeway, Terri  38:51
+That's funny.
+
+Venable, Karla  38:52
+One very nice are good.
+
+Ridgeway, Terri  38:54
+Yeah, we're good. Mm-hmm.
+
+Cole, Wanda  38:54
+Yep.
+
+Venable, Karla  38:56
+OK. Question.
+You're good.
+
+Gorospe, Weston  38:58
+Yes, thank you.
+
+Venable, Karla  39:01
+And Drive Warner, you're good as well.
+
+Warner, Christopher  39:03
+Does it matter if I say yes or no? No.
+
+Venable, Karla  39:10
+Of course it does.
+
+Thornton, Lisa  39:13
+Please.
+
+Venable, Karla  39:13
+Of course it does.
+
+Warner, Christopher  39:14
+We're all fine. Thank you.
+
+Venable, Karla  39:19
+Alright, I appreciate your time. If you see that the others join, if you see me jump back on. If you want to jump back in the meeting, that's fine.
+If not, I will just share the notes and we'll get them up to speed.
+So all right guys.
+
+Cole, Wanda  39:30
+Sounds good.
+
+Ridgeway, Terri  39:31
+Sounds good.
+
+Venable, Karla  39:32
+Thank you much.
+
+Ridgeway, Terri  39:32
+Thank you.
+
+Venable, Karla  39:33
+Have a great rest.
+
+Cole, Wanda  39:33
+Thank you.
+
+Thornton, Lisa  39:34
+Thank you.
+
+Gorospe, Weston  39:35
+Thank you everybody. Bye.
+
+Lozano Garay, Brandon  39:36
+Thanks Carla.
+
+Thornton, Lisa  39:36
+No. Bye bye.
