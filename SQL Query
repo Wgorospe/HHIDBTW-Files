@@ -1,24 +1,23 @@
-cr_afa_afc_address AFA_UID 1
-cr_afa_afc_address AFA_AFC_UID 1
-cr_afc_affiliation_contract AFC_UID 1
-cr_cme_case_management_episode CME_ID 1
-cr_dlg_document_log DLG_UID 1
-cr_mem_member MEM_ID 3
-cr_mem_member_bkp202051023 MEM_ID 2
-cr_mid_mem_identifier MID_ID 1
-cr_mno_mem_note mno_uid 1
-cr_plk_pvd_snapshot_link PLK_UID 1
-cr_plk_pvd_snapshot_link PLK_PSN_UID 2
-cr_plk_pvd_snapshot_link PLK_TCV_UID 1
-cr_psn_provider_snapshot PSN_UID 1
-cr_tau_treatment_authorization TAU_AUTHORIZATION_NUMBER_2 1
-cr_tau_treatment_authorization_20250523 TAU_AUTHORIZATION_NUMBER_2 1
-cr_tau_treatment_authorization_20250527 TAU_AUTHORIZATION_NUMBER_2 1
-cr_tau_treatment_authorization_20250604 TAU_AUTHORIZATION_NUMBER_2 1
-cr_tcp_tcm_procedure TCP_UID 1
-cr_tcv_tcm_provider TCV_UID 1
-cr_thi_tsk_history THI_UID 1
-cr_tid_tcm_days_details TID_UID 1
-cr_tsk_task TSK_KEYWORDS 4
-cr_tw_intake_278_auth_hist_recv TW_GROUP_CONTROL_NUMBER 1
-cr_tw_notify_portal_event TW_MEM_ID 18
+WITH refs AS (
+  SELECT ref FROM VALUES
+    ('16065374'),('16061235'),('16066884'),('16062682'),('16065187'),('16059230'),
+    ('16059710'),('16059208'),('16067379'),('16061877'),('16061892') AS t(ref)
+),
+cases AS (
+  SELECT r.ref, CAST(m.MEM_ID AS STRING) AS MEM_ID,
+         c.CME_HMP_CODE, c.CME_RFS_CODE, c.CME_CST_CODE,
+         CAST(c.CME_DATE_BEGIN AS DATE) AS case_begin
+  FROM refs r
+  JOIN edp_silver.cr_cme_case_management_episode c
+    ON LTRIM('0', CAST(c.CME_ID AS STRING)) = r.ref
+  JOIN edp_silver.cr_mem_member m ON c.CME_MEM_UID = m.MEM_UID
+)
+SELECT cases.*,
+       rs.Bene_risk_score, rs.Bene_risk_category,
+       rs.Hospitalizations_count, rs.EDVisits_count, rs.Readmissions_count, rs.PATIENT_AGE,
+       bh.Ranking AS bhcm_rank, ccm.Ranking AS ccm_rank
+FROM cases
+LEFT JOIN hhi_ds.riskstratification_population rs ON rs.DEERS_PATIENT_IDENTIFIER = cases.MEM_ID
+LEFT JOIN hhi_ds.riskstratification_prgrm_routing_BH_case_management bh ON bh.DEERS_PATIENT_IDENTIFIER = cases.MEM_ID
+LEFT JOIN hhi_ds.riskstratification_prgrm_routing_complex_case_management ccm ON ccm.DEERS_PATIENT_IDENTIFIER = cases.MEM_ID
+ORDER BY case_begin;
