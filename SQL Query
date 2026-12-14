@@ -1,12 +1,11 @@
-ref	MEM_ID	CME_HMP_CODE	CME_RFS_CODE	CME_CST_CODE	case_begin	Bene_risk_score	Bene_risk_category	Hospitalizations_count	EDVisits_count	Readmissions_count	PATIENT_AGE	bhcm_rank	ccm_rank
-16065187	1636888016	HMP010	ANA	NEWREF	2026-11-25	20	Highly complex	1	2	0	21	null	null
-16059208	1571806831	PTSD	ANA	NEWREF	2026-11-25	20	Highly complex	1	2	0	37	null	null
-16067379	1243128141	PTSD	ANA	NEWREF	2026-11-25	21	Highly complex	0	0	0	47	null	null
-16061235	1632782760	HMP010	ANA	NEWREF	2026-11-25	20	Highly complex	1	4	0	32	null	null
-16062682	1407836070	HMP010	ANA	NEWREF	2026-11-25	20	Highly complex	1	4	0	34	null	null
-16059710	1522813067	HMP010	ANA	NEWREF	2026-11-25	20	Highly complex	0	3	0	38	null	null
-16061892	1066203146	ANXIET	ANA	NEWREF	2026-11-25	18	Highly complex	1	0	1	31	null	null
-16065374	1643698451	PTSD	ANA	NEWREF	2026-11-25	20	Highly complex	1	0	0	25	null	null
-16061877	1652777747	ANXIET	ANA	NEWREF	2026-11-25	20	Highly complex	0	3	0	20	null	null
-16066884	1129454632	PTSD	ANA	NEWREF	2026-11-25	20	Highly complex	0	0	0	38	null	null
-16059230	1124693604	HMP010	ANA	NEWREF	2026-11-25	20	Highly complex	0	4	0	62	null	null
+-- Did CCM fill to the cap, and what did the last member who made it look like?
+SELECT COUNT(*) AS n_routed, MAX(Ranking) AS max_rank FROM hhi_ds.riskstratification_prgrm_routing_complex_case_management;
+
+SELECT * FROM hhi_ds.riskstratification_prgrm_routing_complex_case_management
+WHERE Ranking = (SELECT MAX(Ranking) FROM hhi_ds.riskstratification_prgrm_routing_complex_case_management);
+
+-- Rough size of the pool competing for those 900 spots (ignores the hospice/open-case exclusions)
+SELECT COUNT(DISTINCT DEERS_PATIENT_IDENTIFIER) AS approx_eligible
+FROM hhi_ds.riskstratification_population
+WHERE Bene_risk_category = 'Highly complex'
+  AND Hospitalizations_count >= 1 AND EDVisits_count >= 1 AND PATIENT_AGE < 65;
