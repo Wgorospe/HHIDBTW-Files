@@ -1,10 +1,25 @@
-I reviewed the export (329 Tier 1 auths). The tiering looks right. The gap seems to be in how the assessment task gets created.
-
-- The INHOMESAFE fields (discharge date, survey date, status) are blank on every row, even though 203 auths have a discharge date on the auth. If the task triggers on discharge, that discharge isn't reaching INHOMESAFE.
-- 126 auths have no discharge date on the auth, so a discharge trigger can't fire for them.
-- 239 had no open CM case when they were tiered (128 had no case at all).
-
-Could you or the CareRadius team check whether an INHOMESAFE record exists for these three? Each had an open case and a discharge date on the auth:
-- LAYTON, ETHAN W, auth 0012715161
-- MCADOO, DAELYN L, auth 0013349405
-- KIMBLE, DAWANNA L, auth 0013450035
+WITH refs AS (
+  SELECT ref FROM VALUES
+    ('0016065374'),('0016061235'),('0016066884'),('0016062682'),
+    ('0016065187'),('0016059230'),('0016059710'),('0016059208'),
+    ('0016067379'),('0016061877'),('0016061892') AS t(ref)
+),
+mem AS (
+  SELECT DISTINCT r.ref, CAST(m.MEM_ID AS STRING) AS MEM_ID
+  FROM refs r
+  JOIN edp_silver.cr_tau_treatment_authorization t
+    ON LTRIM('0', CAST(t.TAU_REFERENCE_NUMBER AS STRING)) = LTRIM('0', r.ref)
+  JOIN edp_silver.cr_mem_member m ON t.TAU_MEM_UID = m.MEM_UID
+)
+SELECT mem.ref, mem.MEM_ID,
+       rs.Bene_risk_score, rs.Bene_risk_category,
+       rs.Hospitalizations_count, rs.EDVisits_count, rs.Readmissions_count, rs.PATIENT_AGE,
+       bh.Ranking  AS bhcm_rank,
+       ccm.Ranking AS ccm_rank
+FROM mem
+LEFT JOIN hhi_ds.riskstratification_population rs
+  ON rs.DEERS_PATIENT_IDENTIFIER = mem.MEM_ID
+LEFT JOIN hhi_ds.riskstratification_prgrm_routing_BH_case_management bh
+  ON bh.DEERS_PATIENT_IDENTIFIER = mem.MEM_ID
+LEFT JOIN hhi_ds.riskstratification_prgrm_routing_complex_case_management ccm
+  ON ccm.DEERS_PATIENT_IDENTIFIER = mem.MEM_ID;
