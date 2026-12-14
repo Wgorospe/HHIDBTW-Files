@@ -1,25 +1,11 @@
-WITH refs AS (
-  SELECT ref FROM VALUES
-    ('0016065374'),('0016061235'),('0016066884'),('0016062682'),
-    ('0016065187'),('0016059230'),('0016059710'),('0016059208'),
-    ('0016067379'),('0016061877'),('0016061892') AS t(ref)
-),
-mem AS (
-  SELECT DISTINCT r.ref, CAST(m.MEM_ID AS STRING) AS MEM_ID
-  FROM refs r
-  JOIN edp_silver.cr_tau_treatment_authorization t
-    ON LTRIM('0', CAST(t.TAU_REFERENCE_NUMBER AS STRING)) = LTRIM('0', r.ref)
-  JOIN edp_silver.cr_mem_member m ON t.TAU_MEM_UID = m.MEM_UID
-)
-SELECT mem.ref, mem.MEM_ID,
-       rs.Bene_risk_score, rs.Bene_risk_category,
-       rs.Hospitalizations_count, rs.EDVisits_count, rs.Readmissions_count, rs.PATIENT_AGE,
-       bh.Ranking  AS bhcm_rank,
-       ccm.Ranking AS ccm_rank
-FROM mem
-LEFT JOIN hhi_ds.riskstratification_population rs
-  ON rs.DEERS_PATIENT_IDENTIFIER = mem.MEM_ID
-LEFT JOIN hhi_ds.riskstratification_prgrm_routing_BH_case_management bh
-  ON bh.DEERS_PATIENT_IDENTIFIER = mem.MEM_ID
-LEFT JOIN hhi_ds.riskstratification_prgrm_routing_complex_case_management ccm
-  ON ccm.DEERS_PATIENT_IDENTIFIER = mem.MEM_ID;
+SELECT 'CME_UID' AS col, CAST(CME_UID AS STRING) AS val, CAST(CME_MEM_UID AS STRING) AS mem_uid, CME_HMP_CODE AS info
+FROM edp_silver.cr_cme_case_management_episode
+WHERE CAST(CME_UID AS BIGINT) IN (16065374,16061235,16066884,16062682,16065187,16059230,16059710,16059208,16067379,16061877,16061892)
+UNION ALL
+SELECT 'TAU_UID', CAST(TAU_UID AS STRING), CAST(TAU_MEM_UID AS STRING), TAU_POS_SUMMARY
+FROM edp_silver.cr_tau_treatment_authorization
+WHERE CAST(TAU_UID AS BIGINT) IN (16065374,16061235,16066884,16062682,16065187,16059230,16059710,16059208,16067379,16061877,16061892)
+UNION ALL
+SELECT 'TAU_AUTH_NUM_1', CAST(TAU_AUTHORIZATION_NUMBER_1 AS STRING), CAST(TAU_MEM_UID AS STRING), TAU_POS_SUMMARY
+FROM edp_silver.cr_tau_treatment_authorization
+WHERE CAST(TAU_AUTHORIZATION_NUMBER_1 AS STRING) LIKE '%16065374%';
