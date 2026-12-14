@@ -1,7 +1,9 @@
-sent_ref	program	override_label	override_dx_codes
-0013581796	MH	Suicidal ideation	R45851
-0013673792	MH	Oppositional defiant disorder	F913
-0013675583	MH	Opioid use disorder	F1120
-0013445050	MH	Sedative/hypnotic/anxiolytic use disorder	F1320
-0013529673	Medical	Acute respiratory failure	J9601
-0013620575	MH	Suicidal ideation	R45851
+SELECT t.TAU_REFERENCE_NUMBER AS sent_ref, dx.DXC_CODE AS primary_dx, o.program, o.label AS override_match
+FROM (SELECT DISTINCT TAU_UID, TAU_REFERENCE_NUMBER FROM edp_silver.cr_tau_treatment_authorization
+      WHERE TAU_REFERENCE_NUMBER IN ('0013321038','0013316023','0013335318','0013062614','0013114923')) t
+JOIN (SELECT DISTINCT TDA_TAU_UID, TDA_DXC_UID FROM edp_silver.cr_tda_tau_diagnosis WHERE TDA_SEQUENCE = 1) tda
+  ON tda.TDA_TAU_UID = t.TAU_UID
+JOIN edp_silver.cr_dxc_diagnosis_code dx ON dx.DXC_UID = tda.TDA_DXC_UID
+LEFT JOIN hhi_ds.inhome_tier1_override_codes o
+  ON o.active AND UPPER(REPLACE(TRIM(dx.DXC_CODE), '.', '')) LIKE CONCAT(o.dx_prefix, '%')
+ORDER BY 1;
