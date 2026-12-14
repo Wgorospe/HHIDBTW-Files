@@ -1,9 +1,6 @@
-SELECT t.TAU_REFERENCE_NUMBER AS sent_ref, dx.DXC_CODE AS primary_dx, o.program, o.label AS override_match
-FROM (SELECT DISTINCT TAU_UID, TAU_REFERENCE_NUMBER FROM edp_silver.cr_tau_treatment_authorization
-      WHERE TAU_REFERENCE_NUMBER IN ('0013321038','0013316023','0013335318','0013062614','0013114923')) t
-JOIN (SELECT DISTINCT TDA_TAU_UID, TDA_DXC_UID FROM edp_silver.cr_tda_tau_diagnosis WHERE TDA_SEQUENCE = 1) tda
-  ON tda.TDA_TAU_UID = t.TAU_UID
-JOIN edp_silver.cr_dxc_diagnosis_code dx ON dx.DXC_UID = tda.TDA_DXC_UID
-LEFT JOIN hhi_ds.inhome_tier1_override_codes o
-  ON o.active AND UPPER(REPLACE(TRIM(dx.DXC_CODE), '.', '')) LIKE CONCAT(o.dx_prefix, '%')
-ORDER BY 1;
+sent_ref	primary_dx	program	override_match
+0013062614	F913	MH	Oppositional defiant disorder
+0013114923	I214	Medical	Acute myocardial infarction
+0013316023	F1320	MH	Sedative/hypnotic/anxiolytic use disorder
+0013321038	R45851	MH	Suicidal ideation
+0013335318	R45851	MH	Suicidal ideation
