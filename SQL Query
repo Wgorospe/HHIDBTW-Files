@@ -1,1 +1,10 @@
-TIER	TW_TIER_TIMESTAMP	PROGRAM	CME_ID	STATUS	CME_DATE_BEGIN	CME_DATE_END	MEM_ID	MEM_DATE_OF_BIRTH	Auth Start Date	Auth End Date	AUTH_REF_NUMBER	Admit Date	AUTH_DISCHARGE_DATE	Discharge_Date from INHOMESAFE	Discharge Time	MEM_FORMATTED_NAME	FACILITY	PROVIDERNAME	INHOMESAFE_SURVEY_DATE	Safety Assessment Status	Reason for not completing in 72 hrs	Exclusion Reason	Was INHOMECM Survey done post Nov 2026
+I reviewed the export (329 Tier 1 auths). The tiering looks right. The gap seems to be in how the assessment task gets created.
+
+- The INHOMESAFE fields (discharge date, survey date, status) are blank on every row, even though 203 auths have a discharge date on the auth. If the task triggers on discharge, that discharge isn't reaching INHOMESAFE.
+- 126 auths have no discharge date on the auth, so a discharge trigger can't fire for them.
+- 239 had no open CM case when they were tiered (128 had no case at all).
+
+Could you or the CareRadius team check whether an INHOMESAFE record exists for these three? Each had an open case and a discharge date on the auth:
+- LAYTON, ETHAN W, auth 0012715161
+- MCADOO, DAELYN L, auth 0013349405
+- KIMBLE, DAWANNA L, auth 0013450035
