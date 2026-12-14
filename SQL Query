@@ -1,12 +1,24 @@
-target = "16065374"
-tables = [r.tableName for r in spark.sql("SHOW TABLES IN edp_silver").collect()
-          if r.tableName.startswith("cr_")]
-hits = []
-for t in tables:
-    cols = [c for c in spark.table(f"edp_silver.{t}").columns
-            if any(k in c.upper() for k in ("UID", "_ID", "NUM", "REF", "KEY"))]
-    for c in cols:
-        n = spark.sql(f"SELECT COUNT(*) n FROM edp_silver.{t} "
-                      f"WHERE CAST({c} AS STRING) LIKE '%{target}%'").first().n
-        if n:
-            hits.append((t, c, n)); print(t, c, n)
+cr_afa_afc_address AFA_UID 1
+cr_afa_afc_address AFA_AFC_UID 1
+cr_afc_affiliation_contract AFC_UID 1
+cr_cme_case_management_episode CME_ID 1
+cr_dlg_document_log DLG_UID 1
+cr_mem_member MEM_ID 3
+cr_mem_member_bkp202051023 MEM_ID 2
+cr_mid_mem_identifier MID_ID 1
+cr_mno_mem_note mno_uid 1
+cr_plk_pvd_snapshot_link PLK_UID 1
+cr_plk_pvd_snapshot_link PLK_PSN_UID 2
+cr_plk_pvd_snapshot_link PLK_TCV_UID 1
+cr_psn_provider_snapshot PSN_UID 1
+cr_tau_treatment_authorization TAU_AUTHORIZATION_NUMBER_2 1
+cr_tau_treatment_authorization_20250523 TAU_AUTHORIZATION_NUMBER_2 1
+cr_tau_treatment_authorization_20250527 TAU_AUTHORIZATION_NUMBER_2 1
+cr_tau_treatment_authorization_20250604 TAU_AUTHORIZATION_NUMBER_2 1
+cr_tcp_tcm_procedure TCP_UID 1
+cr_tcv_tcm_provider TCV_UID 1
+cr_thi_tsk_history THI_UID 1
+cr_tid_tcm_days_details TID_UID 1
+cr_tsk_task TSK_KEYWORDS 4
+cr_tw_intake_278_auth_hist_recv TW_GROUP_CONTROL_NUMBER 1
+cr_tw_notify_portal_event TW_MEM_ID 18
