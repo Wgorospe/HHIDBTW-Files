@@ -5,4 +5,16 @@ SELECT rs.DEERS_PATIENT_IDENTIFIER, rs.Bene_risk_score, rs.Bene_risk_category,
 FROM hhi_ds.riskstratification_population rs
 LEFT JOIN hhi_ds.riskstratification_prgrm_routing_BH_case_management bh USING (DEERS_PATIENT_IDENTIFIER)
 LEFT JOIN hhi_ds.riskstratification_prgrm_routing_complex_case_management ccm USING (DEERS_PATIENT_IDENTIFIER)
-WHERE rs.DEERS_PATIENT_IDENTIFIER IN (/* MEM_IDs from her DM#s */);
+WHERE rs.DEERS_PATIENT_IDENTIFIER IN (
+0016065374,
+0016061235,
+0016066884,
+0016062682,
+0016065187,
+0016059230,
+0016059710,
+0016059208,
+0016067379,
+0016061877,
+0016061892
+);
