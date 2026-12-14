@@ -1,11 +1,12 @@
-SELECT 'CME_UID' AS col, CAST(CME_UID AS STRING) AS val, CAST(CME_MEM_UID AS STRING) AS mem_uid, CME_HMP_CODE AS info
-FROM edp_silver.cr_cme_case_management_episode
-WHERE CAST(CME_UID AS BIGINT) IN (16065374,16061235,16066884,16062682,16065187,16059230,16059710,16059208,16067379,16061877,16061892)
-UNION ALL
-SELECT 'TAU_UID', CAST(TAU_UID AS STRING), CAST(TAU_MEM_UID AS STRING), TAU_POS_SUMMARY
-FROM edp_silver.cr_tau_treatment_authorization
-WHERE CAST(TAU_UID AS BIGINT) IN (16065374,16061235,16066884,16062682,16065187,16059230,16059710,16059208,16067379,16061877,16061892)
-UNION ALL
-SELECT 'TAU_AUTH_NUM_1', CAST(TAU_AUTHORIZATION_NUMBER_1 AS STRING), CAST(TAU_MEM_UID AS STRING), TAU_POS_SUMMARY
-FROM edp_silver.cr_tau_treatment_authorization
-WHERE CAST(TAU_AUTHORIZATION_NUMBER_1 AS STRING) LIKE '%16065374%';
+target = "16065374"
+tables = [r.tableName for r in spark.sql("SHOW TABLES IN edp_silver").collect()
+          if r.tableName.startswith("cr_")]
+hits = []
+for t in tables:
+    cols = [c for c in spark.table(f"edp_silver.{t}").columns
+            if any(k in c.upper() for k in ("UID", "_ID", "NUM", "REF", "KEY"))]
+    for c in cols:
+        n = spark.sql(f"SELECT COUNT(*) n FROM edp_silver.{t} "
+                      f"WHERE CAST({c} AS STRING) LIKE '%{target}%'").first().n
+        if n:
+            hits.append((t, c, n)); print(t, c, n)
