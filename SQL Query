@@ -1,11 +1,6 @@
--- Did CCM fill to the cap, and what did the last member who made it look like?
-SELECT COUNT(*) AS n_routed, MAX(Ranking) AS max_rank FROM hhi_ds.riskstratification_prgrm_routing_complex_case_management;
 
-SELECT * FROM hhi_ds.riskstratification_prgrm_routing_complex_case_management
-WHERE Ranking = (SELECT MAX(Ranking) FROM hhi_ds.riskstratification_prgrm_routing_complex_case_management);
+DEERS_PATIENT_IDENTIFIER	Readmissions_count	Hospitalizations_count	EDVisits_count	Bene_risk_score	Ranking
+1615402628	1	2	3	21	900
 
--- Rough size of the pool competing for those 900 spots (ignores the hospice/open-case exclusions)
-SELECT COUNT(DISTINCT DEERS_PATIENT_IDENTIFIER) AS approx_eligible
-FROM hhi_ds.riskstratification_population
-WHERE Bene_risk_category = 'Highly complex'
-  AND Hospitalizations_count >= 1 AND EDVisits_count >= 1 AND PATIENT_AGE < 65;
+
+28148
