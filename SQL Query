@@ -1,27 +1,12 @@
-%sql
--- BH + inpatient facility stay + has an admit date + recency window, resolved to DEERS_PATIENT_IDENTIFIER
---
--- These filters sit UPSTREAM of new_auths_this_run, so an excluded auth is never recorded in the
--- ledger. An auth outside the window is simply not sent, rather than being burned as "processed".
-CREATE OR REPLACE TABLE hhi_ds.bh_inpatient_auths AS
-SELECT
-  CAST(mb.MEM_ID AS STRING) AS DEERS_PATIENT_IDENTIFIER,
-  ae.*
+SELECT ae.TAU_POS_SUMMARY,
+       ae.TAU_POS_SUMMARY IN ('Inpatient Psychiatric Facility', 'Inpatient Hospital',
+                              'Psychiatric Residential Treatment Center',
+                              'Residential Substance Abuse Treatment Facility',
+                              'Residential Substance Use Treatment Center') AS kept,
+       COUNT(DISTINCT ae.TAU_UID) AS auths
 FROM hhi_ds.auth_enriched ae
-INNER JOIN hhi_ds.memeber_bridge mb
-  ON ae.TAU_MEM_UID = mb.MEM_UID
-WHERE ae.is_bh_auth = 1
-  AND ae.inp_flag = 1
-  -- 12/15: facility stays only. Approved office / PHP / IOP / outpatient BH auths are not tiered.
-  AND ae.TAU_POS_SUMMARY IN ('Inpatient Psychiatric Facility',
-                             'Inpatient Hospital',
-                             'Psychiatric Residential Treatment Center',
-                             'Residential Substance Abuse Treatment Facility',
-                             'Residential Substance Use Treatment Center')
-  AND ae.auth_admit_date IS NOT NULL
-  -- Exclude future-dated (scheduled) admissions. This DEFERS rather than drops them: the auth is
-  -- not recorded as processed, so the member flags automatically on the first run after the
-  -- admission date arrives.
+WHERE ae.is_bh_auth = 1 AND ae.inp_flag = 1 AND ae.auth_admit_date IS NOT NULL
   AND CAST(ae.auth_admit_date AS DATE) <= DATE('${hhi.run_date}')
-  -- Recency window: admitted within the last 31 days (open or discharged)
-  AND DATEDIFF(DATE('${hhi.run_date}'), CAST(ae.auth_admit_date AS DATE)) <= 31;
+  AND DATEDIFF(DATE('${hhi.run_date}'), CAST(ae.auth_admit_date AS DATE)) <= 31
+GROUP BY 1, 2
+ORDER BY 2, 3 DESC;
