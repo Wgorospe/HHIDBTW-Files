@@ -1,12 +1,52 @@
-SELECT t.TAU_POS_SUMMARY,
-       COUNT(DISTINCT l.TAU_UID) AS mh_auths_processed,
-       MIN(l.known_at_selection_date) AS first_seen,
-       MAX(l.known_at_selection_date) AS last_seen
-FROM hhi_ds.bh_inhome_selection_ledger_auths l
-JOIN (SELECT TAU_UID, TAU_POS_SUMMARY,
-             ROW_NUMBER() OVER (PARTITION BY TAU_UID ORDER BY PROCESS_DATE_TIME DESC) AS rn
-      FROM edp_silver.cr_tau_treatment_authorization) t
-  ON CAST(t.TAU_UID AS STRING) = CAST(l.TAU_UID AS STRING) AND t.rn = 1
-WHERE l.known_at_selection_date > DATE'2026-08-26'
-GROUP BY t.TAU_POS_SUMMARY
-ORDER BY mh_auths_processed DESC;
+WITH manual_runs AS (
+  SELECT DISTINCT CAST(run_ts AS TIMESTAMP) AS ts FROM hhi_ds.cm_manual_tier_sent_log
+),
+daily_all AS (   -- one row per member per daily run = one row in the all-tiers file
+  SELECT 'MH' AS program, DATE_TRUNC('MONTH', known_at_selection_date) AS month,
+         COUNT(DISTINCT CONCAT(DEERS_PATIENT_IDENTIFIER, '|', CAST(selection_run_ts AS STRING))) AS members_sent,
+         COUNT(DISTINCT TAU_UID) AS new_auths
+  FROM hhi_ds.bh_inhome_selection_ledger_auths
+  WHERE known_at_selection_date > DATE'2026-08-26'
+    AND selection_run_ts NOT IN (SELECT ts FROM manual_runs)
+  GROUP BY 1, 2
+  UNION ALL
+  SELECT 'Medical', DATE_TRUNC('MONTH', known_at_selection_date),
+         COUNT(DISTINCT CONCAT(DEERS_PATIENT_IDENTIFIER, '|', CAST(selection_run_ts AS STRING))),
+         COUNT(DISTINCT TAU_UID)
+  FROM hhi_ds.med_inhome_selection_ledger_auths
+  WHERE known_at_selection_date > DATE'2026-08-26'
+    AND selection_run_ts NOT IN (SELECT ts FROM manual_runs)
+  GROUP BY 1, 2
+),
+t1 AS (
+  SELECT 'MH' AS program, DATE_TRUNC('MONTH', selected_date) AS month,
+         SUM(CASE WHEN tier_at_selection = 'Tier 1' THEN 1 ELSE 0 END) AS tier1_sent
+  FROM hhi_ds.bh_inhome_selection_ledger
+  WHERE selected_date > DATE'2026-08-26' AND selection_run_ts NOT IN (SELECT ts FROM manual_runs)
+  GROUP BY 1, 2
+  UNION ALL
+  SELECT 'Medical', DATE_TRUNC('MONTH', selected_date),
+         SUM(CASE WHEN tier_at_selection = 'Tier 1' THEN 1 ELSE 0 END)
+  FROM hhi_ds.med_inhome_selection_ledger
+  WHERE selected_date > DATE'2026-08-26' AND selection_run_ts NOT IN (SELECT ts FROM manual_runs)
+  GROUP BY 1, 2
+),
+man AS (
+  SELECT program, DATE_TRUNC('MONTH', CAST(run_ts AS DATE)) AS month,
+         COUNT(*) AS manual_sent,
+         SUM(CASE WHEN tier = 'Tier 1' THEN 1 ELSE 0 END) AS manual_tier1
+  FROM hhi_ds.cm_manual_tier_sent_log
+  GROUP BY 1, 2
+)
+SELECT d.program, DATE_FORMAT(d.month, 'yyyy-MM') AS month,
+       d.members_sent,
+       COALESCE(t.tier1_sent, 0)                                AS tier1_sent,
+       ROUND(COALESCE(t.tier1_sent, 0) / d.members_sent, 3)     AS tier1_share,
+       COALESCE(m.manual_sent, 0)                               AS manual_sent,
+       COALESCE(m.manual_tier1, 0)                              AS manual_tier1,
+       COALESCE(t.tier1_sent, 0) + COALESCE(m.manual_tier1, 0)  AS tier1_total,
+       d.new_auths
+FROM daily_all d
+LEFT JOIN t1  t ON t.program = d.program AND t.month = d.month
+LEFT JOIN man m ON m.program = d.program AND m.month = d.month
+ORDER BY d.program, d.month;
