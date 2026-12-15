@@ -1,12 +1,6 @@
-SELECT ae.TAU_POS_SUMMARY,
-       ae.TAU_POS_SUMMARY IN ('Inpatient Psychiatric Facility', 'Inpatient Hospital',
-                              'Psychiatric Residential Treatment Center',
-                              'Residential Substance Abuse Treatment Facility',
-                              'Residential Substance Use Treatment Center') AS kept,
-       COUNT(DISTINCT ae.TAU_UID) AS auths
-FROM hhi_ds.auth_enriched ae
-WHERE ae.is_bh_auth = 1 AND ae.inp_flag = 1 AND ae.auth_admit_date IS NOT NULL
-  AND CAST(ae.auth_admit_date AS DATE) <= DATE('${hhi.run_date}')
-  AND DATEDIFF(DATE('${hhi.run_date}'), CAST(ae.auth_admit_date AS DATE)) <= 31
-GROUP BY 1, 2
-ORDER BY 2, 3 DESC;
+TAU_POS_SUMMARY	kept	auths
+Psychiatric Facility - Partial Hospitalization	false	1
+Inpatient Psychiatric Facility	true	1137
+Residential Substance Abuse Treatment Facility	true	218
+Psychiatric Residential Treatment Center	true	96
+Inpatient Hospital	true	41
