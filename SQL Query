@@ -1,6 +1,11 @@
-SELECT t.TAU_REFERENCE_NUMBER, tda.TDA_SEQUENCE, dx.DXC_CODE, tda.PROCESS_DATE_TIME
-FROM (SELECT DISTINCT TAU_UID, TAU_REFERENCE_NUMBER FROM edp_silver.cr_tau_treatment_authorization
-      WHERE TAU_REFERENCE_NUMBER = '0013321038') t
-JOIN edp_silver.cr_tda_tau_diagnosis tda ON tda.TDA_TAU_UID = t.TAU_UID
-JOIN edp_silver.cr_dxc_diagnosis_code dx ON dx.DXC_UID = tda.TDA_DXC_UID
-ORDER BY tda.PROCESS_DATE_TIME, tda.TDA_SEQUENCE;
+program	lookback_days	extra_tier1_any_program	extra_tier1_same_program_only	members	pct_increase_any_program
+MH	90	23	20	19	0.028
+MH	180	23	20	19	0.028
+MH	365	23	20	19	0.028
+Medical	90	22	13	21	0.034
+Medical	180	22	13	21	0.034
+Medical	365	22	13	21	0.034
+
+
+TAU_REFERENCE_NUMBER	TDA_SEQUENCE	DXC_CODE	PROCESS_DATE_TIME
+0013321038	1	R45851	2026-12-01T14:30:05.549269+00:00
