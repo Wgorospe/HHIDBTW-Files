@@ -1,8 +1,47 @@
-Thanks for checking those. None of the three was a tasking issue. They were an undocumented exclusion, the wrong survey type, and a survey attached to the wrong auth. So the export is probably overstating the misses.
-
-A few suggestions:
-- The 23 rows marked "INHOMECM survey done" are likely the same wrong-survey issue as MCADOO
-- For the M100, could we count a survey at the member level (any INHOMESAFE within X days of the tier date) instead of matching on the exact auth? That would catch cases like KIMBLE
-- Exclusions like LAYTON's (UTR, transfer) need an exclusion reason entered so they don't show as misses
-
-Since the task is created when CR gets the tiering file, could you pull whether a task was created for each row? That tells us which misses are workflow and which are file or system related. The 128 members with no CM case are the ones I'd check first.
+WITH t1_sends AS (
+  SELECT 'MH' AS program, CAST(DEERS_PATIENT_IDENTIFIER AS STRING) AS deers, selected_date, selection_run_ts
+  FROM hhi_ds.bh_inhome_selection_ledger
+  UNION ALL
+  SELECT 'Medical', CAST(DEERS_PATIENT_IDENTIFIER AS STRING), selected_date, selection_run_ts
+  FROM hhi_ds.med_inhome_selection_ledger
+),
+admissions AS (
+  SELECT 'MH' AS program, CAST(DEERS_PATIENT_IDENTIFIER AS STRING) AS deers, selection_run_ts,
+         MIN(known_at_selection_date) AS run_date
+  FROM hhi_ds.bh_inhome_selection_ledger_auths
+  WHERE known_at_selection_date > DATE'2026-08-26'
+  GROUP BY 1, 2, 3
+  UNION ALL
+  SELECT 'Medical', CAST(DEERS_PATIENT_IDENTIFIER AS STRING), selection_run_ts, MIN(known_at_selection_date)
+  FROM hhi_ds.med_inhome_selection_ledger_auths
+  WHERE known_at_selection_date > DATE'2026-08-26'
+  GROUP BY 1, 2, 3
+),
+not_tier1 AS (
+  SELECT a.* FROM admissions a
+  LEFT ANTI JOIN t1_sends t
+    ON t.program = a.program AND t.deers = a.deers AND t.selection_run_ts = a.selection_run_ts
+),
+windows AS (SELECT EXPLODE(ARRAY(90, 180, 365)) AS days),
+hits AS (
+  SELECT n.program, w.days, n.deers, n.selection_run_ts,
+         MAX(CASE WHEN t.program = n.program THEN 1 ELSE 0 END) AS prior_t1_same_program
+  FROM not_tier1 n
+  CROSS JOIN windows w
+  JOIN t1_sends t
+    ON t.deers = n.deers
+   AND t.selected_date <  n.run_date
+   AND t.selected_date >= DATE_SUB(n.run_date, w.days)
+  WHERE n.run_date >= DATE'2026-10-01'
+  GROUP BY 1, 2, 3, 4
+)
+SELECT h.program, h.days AS lookback_days,
+       COUNT(*)                            AS extra_tier1_any_program,
+       SUM(prior_t1_same_program)          AS extra_tier1_same_program_only,
+       COUNT(DISTINCT h.deers)             AS members,
+       ROUND(COUNT(*) / MAX(b.base_t1), 3) AS pct_increase_any_program
+FROM hits h
+JOIN (SELECT program, COUNT(*) AS base_t1 FROM t1_sends WHERE selected_date >= DATE'2026-10-01' GROUP BY program) b
+  ON b.program = h.program
+GROUP BY h.program, h.days
+ORDER BY h.program, h.days;
