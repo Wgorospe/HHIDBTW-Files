@@ -1,11 +1,16 @@
-program	lookback_days	extra_tier1_any_program	extra_tier1_same_program_only	members	pct_increase_any_program
-MH	90	23	20	19	0.028
-MH	180	23	20	19	0.028
-MH	365	23	20	19	0.028
-Medical	90	22	13	21	0.034
-Medical	180	22	13	21	0.034
-Medical	365	22	13	21	0.034
+Hi Sam,
+
+Thanks for following up. Here's where things stand on the TriWest risk stratification output:
+
+Where it lives
+The risk stratification model runs monthly in our Azure Databricks environment, and a member level output is stored in hhi_ds.riskstratification_population. That table is the source for everything downstream.
+
+It's used in:
+• Population Health dashboard – reads from the risk strat output. Access is internal TW users + DHA version.
+• Case Management / Disease Management referrals – members routed by the model are sent into CareRadius as analytics referrals for our CM/DM teams.
+• Vendor outreach files – routed members also go to EXL for outreach and targeted messaging.
+
+To my knowledge, providers do not currently have direct access to the risk stratification data or the dashboard. The output is used internally by our clinical teams to drive outreach rather than shared with network providers.
 
 
-TAU_REFERENCE_NUMBER	TDA_SEQUENCE	DXC_CODE	PROCESS_DATE_TIME
-0013321038	1	R45851	2026-12-01T14:30:05.549269+00:00
+Thanks,
