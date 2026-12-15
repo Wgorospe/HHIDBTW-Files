@@ -1,47 +1,6 @@
-WITH t1_sends AS (
-  SELECT 'MH' AS program, CAST(DEERS_PATIENT_IDENTIFIER AS STRING) AS deers, selected_date, selection_run_ts
-  FROM hhi_ds.bh_inhome_selection_ledger
-  UNION ALL
-  SELECT 'Medical', CAST(DEERS_PATIENT_IDENTIFIER AS STRING), selected_date, selection_run_ts
-  FROM hhi_ds.med_inhome_selection_ledger
-),
-admissions AS (
-  SELECT 'MH' AS program, CAST(DEERS_PATIENT_IDENTIFIER AS STRING) AS deers, selection_run_ts,
-         MIN(known_at_selection_date) AS run_date
-  FROM hhi_ds.bh_inhome_selection_ledger_auths
-  WHERE known_at_selection_date > DATE'2026-08-26'
-  GROUP BY 1, 2, 3
-  UNION ALL
-  SELECT 'Medical', CAST(DEERS_PATIENT_IDENTIFIER AS STRING), selection_run_ts, MIN(known_at_selection_date)
-  FROM hhi_ds.med_inhome_selection_ledger_auths
-  WHERE known_at_selection_date > DATE'2026-08-26'
-  GROUP BY 1, 2, 3
-),
-not_tier1 AS (
-  SELECT a.* FROM admissions a
-  LEFT ANTI JOIN t1_sends t
-    ON t.program = a.program AND t.deers = a.deers AND t.selection_run_ts = a.selection_run_ts
-),
-windows AS (SELECT EXPLODE(ARRAY(90, 180, 365)) AS days),
-hits AS (
-  SELECT n.program, w.days, n.deers, n.selection_run_ts,
-         MAX(CASE WHEN t.program = n.program THEN 1 ELSE 0 END) AS prior_t1_same_program
-  FROM not_tier1 n
-  CROSS JOIN windows w
-  JOIN t1_sends t
-    ON t.deers = n.deers
-   AND t.selected_date <  n.run_date
-   AND t.selected_date >= DATE_SUB(n.run_date, w.days)
-  WHERE n.run_date >= DATE'2026-10-01'
-  GROUP BY 1, 2, 3, 4
-)
-SELECT h.program, h.days AS lookback_days,
-       COUNT(*)                            AS extra_tier1_any_program,
-       SUM(prior_t1_same_program)          AS extra_tier1_same_program_only,
-       COUNT(DISTINCT h.deers)             AS members,
-       ROUND(COUNT(*) / MAX(b.base_t1), 3) AS pct_increase_any_program
-FROM hits h
-JOIN (SELECT program, COUNT(*) AS base_t1 FROM t1_sends WHERE selected_date >= DATE'2026-10-01' GROUP BY program) b
-  ON b.program = h.program
-GROUP BY h.program, h.days
-ORDER BY h.program, h.days;
+SELECT t.TAU_REFERENCE_NUMBER, tda.TDA_SEQUENCE, dx.DXC_CODE, tda.PROCESS_DATE_TIME
+FROM (SELECT DISTINCT TAU_UID, TAU_REFERENCE_NUMBER FROM edp_silver.cr_tau_treatment_authorization
+      WHERE TAU_REFERENCE_NUMBER = '0013321038') t
+JOIN edp_silver.cr_tda_tau_diagnosis tda ON tda.TDA_TAU_UID = t.TAU_UID
+JOIN edp_silver.cr_dxc_diagnosis_code dx ON dx.DXC_UID = tda.TDA_DXC_UID
+ORDER BY tda.PROCESS_DATE_TIME, tda.TDA_SEQUENCE;
