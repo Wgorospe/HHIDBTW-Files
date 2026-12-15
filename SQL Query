@@ -1,11 +1,42 @@
-program	month	members_sent	tier1_sent	tier1_share	manual_sent	manual_tier1	tier1_total	new_auths
-MH	2026-08	395	92	0.233	0	0	92	412
-MH	2026-09	1303	350	0.269	0	0	350	1312
-MH	2026-10	1501	311	0.207	0	0	311	1506
-MH	2026-11	1759	342	0.194	213	81	423	1773
-MH	2026-12	895	198	0.221	34	9	207	907
-Medical	2026-08	81	14	0.173	0	0	14	81
-Medical	2026-09	483	89	0.184	0	0	89	489
-Medical	2026-10	497	73	0.147	0	0	73	504
-Medical	2026-11	1101	395	0.359	287	59	454	1136
-Medical	2026-12	580	202	0.348	19	6	208	594
+WITH auths AS (
+  SELECT 'MH' AS program, DEERS_PATIENT_IDENTIFIER, TAU_UID, TAU_REFERENCE_NUMBER,
+         auth_admit_date, known_at_selection_date, selection_run_ts
+  FROM hhi_ds.bh_inhome_selection_ledger_auths
+  UNION ALL
+  SELECT 'Medical', DEERS_PATIENT_IDENTIFIER, TAU_UID, Tau_reference_number,
+         auth_admit_date, known_at_selection_date, selection_run_ts
+  FROM hhi_ds.med_inhome_selection_ledger_auths
+  WHERE selection_run_ts <> TIMESTAMP('2026-11-12 23:59:59')   -- 11/12 Medical backlog seed, never tiered
+),
+members AS (
+  SELECT 'MH' AS program, DEERS_PATIENT_IDENTIFIER, selection_run_ts, tier_at_selection, latest_admit_date
+  FROM hhi_ds.bh_inhome_selection_ledger
+  UNION ALL
+  SELECT 'Medical', DEERS_PATIENT_IDENTIFIER, selection_run_ts, tier_at_selection, latest_admit_date
+  FROM hhi_ds.med_inhome_selection_ledger
+),
+manual AS (   -- manual tracker sends (11/13 on): auth ledger only, tier lives here
+  SELECT program, TAU_UID, tier,
+         ROW_NUMBER() OVER (PARTITION BY program, TAU_UID ORDER BY run_ts) AS rn
+  FROM hhi_ds.cm_manual_tier_sent_log
+)
+SELECT
+  a.program,
+  a.DEERS_PATIENT_IDENTIFIER                    AS member_id,
+  a.TAU_UID,
+  a.TAU_REFERENCE_NUMBER                        AS auth_number,
+  a.auth_admit_date,
+  COALESCE(m.tier_at_selection, mn.tier)        AS tier,
+  a.selection_run_ts                            AS tier_date,
+  CASE WHEN mn.TAU_UID IS NOT NULL THEN 'Manual'
+       WHEN m.DEERS_PATIENT_IDENTIFIER IS NOT NULL THEN 'Model'
+       ELSE 'Processed, no member flag' END     AS source
+FROM auths a
+LEFT JOIN members m
+  ON  m.program = a.program
+  AND m.DEERS_PATIENT_IDENTIFIER = a.DEERS_PATIENT_IDENTIFIER
+  AND m.selection_run_ts = a.selection_run_ts
+LEFT JOIN manual mn
+  ON  mn.program = a.program AND mn.TAU_UID = a.TAU_UID AND mn.rn = 1
+WHERE a.known_at_selection_date BETWEEN '2026-11-01' AND '2026-11-30'
+ORDER BY a.program, a.selection_run_ts, a.DEERS_PATIENT_IDENTIFIER;
