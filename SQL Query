@@ -1,1 +1,14 @@
-CASE WHEN (COALESCE(Chronic_dx_count,0) - COALESCE(Depression_OtherMoodDisorders_ind2,0) - COALESCE(PTSD_ind2,0)- COALESCE(Schizophrenia_ind2,0) - COALESCE(Suicide_ind2,0)) >= 3 THEN 1 ELSE 0 END AS has_chronic,
+SELECT DATE_TRUNC('MONTH', a.admit) AS admit_month,
+       COUNT(DISTINCT p.TAU_UID)     AS nicu_auths,
+       COUNT(DISTINCT p.TAU_MEM_UID) AS infants
+FROM nicu_preview p
+JOIN (SELECT TCM_TAU_UID,
+             CAST(MIN(CASE WHEN TCM_DATE_ADMITTED < '2099-01-01' THEN TCM_DATE_ADMITTED END) AS DATE) AS admit
+      FROM edp_silver.cr_tcm_tau_component GROUP BY TCM_TAU_UID) a
+  ON a.TCM_TAU_UID = p.TAU_UID
+LEFT JOIN (SELECT MEM_UID, MAX(CAST(${hhi.dob_col} AS DATE)) AS dob
+           FROM edp_silver.cr_mem_member GROUP BY MEM_UID) d
+  ON d.MEM_UID = p.TAU_MEM_UID
+WHERE d.dob IS NULL OR DATEDIFF(a.admit, d.dob) < 365
+GROUP BY 1
+ORDER BY 1;
