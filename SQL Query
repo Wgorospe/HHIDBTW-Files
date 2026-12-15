@@ -1,16 +1,1 @@
-Hi Sam,
-
-Thanks for following up. Here's where things stand on the TriWest risk stratification output:
-
-Where it lives
-The risk stratification model runs monthly in our Azure Databricks environment, and a member level output is stored in hhi_ds.riskstratification_population. That table is the source for everything downstream.
-
-It's used in:
-• Population Health dashboard – reads from the risk strat output. Access is internal TW users + DHA version.
-• Case Management / Disease Management referrals – members routed by the model are sent into CareRadius as analytics referrals for our CM/DM teams.
-• Vendor outreach files – routed members also go to EXL for outreach and targeted messaging.
-
-To my knowledge, providers do not currently have direct access to the risk stratification data or the dashboard. The output is used internally by our clinical teams to drive outreach rather than shared with network providers.
-
-
-Thanks,
+CASE WHEN (COALESCE(Chronic_dx_count,0) - COALESCE(Depression_OtherMoodDisorders_ind2,0) - COALESCE(PTSD_ind2,0)- COALESCE(Schizophrenia_ind2,0) - COALESCE(Suicide_ind2,0)) >= 3 THEN 1 ELSE 0 END AS has_chronic,
